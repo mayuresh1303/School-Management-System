@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}EduManage{% endblock %}</title><link rel="stylesheet" href="{{url_for('static',filename='style.css')}}"></head>
+<body><div class="layout"><aside class="sidebar"><div class="brand"><span class="logo">S</span><div><b>EduManage</b><small>School portal</small></div></div>
+<p class="navlabel">MAIN MENU</p>
+<a href="/">▦ &nbsp; Dashboard</a><a href="/students">♙ &nbsp; Students</a><a href="/teachers">♧ &nbsp; Teachers</a><a href="/attendance">✓ &nbsp; Attendance</a><a href="/fees">₹ &nbsp; Fee records</a>
+<div class="sidefoot">Academic year<br><b>2026 – 2027</b></div></aside>
+<main><header><div><small>School administration</small><h1>{% block heading %}Dashboard{% endblock %}</h1></div><span class="admin">◉ &nbsp; Administrator</span></header>
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{category}}">{{message}}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}<footer>EduManage · Python + Flask + SQLite</footer></main></div></body></html>

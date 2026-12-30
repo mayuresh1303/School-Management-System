@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<section class="welcome"><div><h2>Welcome back, Administrator 👋</h2><p>Here’s what’s happening at your school.</p></div><span class="pill">ACADEMIC YEAR 2026 / 2027</span></section>
+<div class="stats">{% for label,value,desc in [('Total students',stats.students,'Registered students'),('Total teachers',stats.teachers,'Teaching staff'),('Classes',stats.classes,'Active class groups'),('Fees collected','₹%.2f'|format(stats.fees),'Recorded payments')] %}
+<div class="stat"><span>{{['♙','♧','▦','₹'][loop.index0]}}</span><small>{{label}}</small><strong>{{value}}</strong><em>{{desc}}</em></div>{% endfor %}</div>
+<section class="panel"><div class="panelhead"><div><h3>Recently added students</h3><p>Latest registrations</p></div><a class="button" href="/students">Manage students →</a></div>
+<table><thead><tr><th>STUDENT</th><th>CLASS</th><th>ROLL NO.</th><th>GUARDIAN</th></tr></thead><tbody>
+{% for s in recent %}<tr><td><b>{{s.name}}</b></td><td>{{s.class_name}}</td><td>{{s.roll_no}}</td><td>{{s.guardian or '—'}}</td></tr>{% else %}<tr><td colspan="4" class="empty">No students yet. Add your first student.</td></tr>{% endfor %}
+</tbody></table></section><div class="quick"><a href="/students">＋ Add student</a><a href="/teachers">＋ Add teacher</a><a href="/attendance">✓ Mark attendance</a><a href="/fees">₹ Record fee</a></div>{% endblock %}
